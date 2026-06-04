@@ -41,18 +41,18 @@ docker-list:
 
 docker-add:
 	@if [ -z "$(TASK)" ]; then \
-		echo "❌ TASK manquant. Exemple : make docker-add TASK=\"Buy milk\" PRIORITY=high"; \
+		echo "TASK manquant. Exemple : make docker-add TASK=\"Buy milk\" PRIORITY=high"; \
 		exit 1; \
 	fi
 	@if [ -z "$(PRIORITY)" ]; then \
-		echo "❌ PRIORITY manquante"; \
+		echo "PRIORITY manquante"; \
 		exit 1; \
 	fi
 	$(DOCKER_COMPOSE) run --rm task-manager add "$(TASK)" --priority "$(PRIORITY)"
 
 docker-delete:
 	@if [ -z "$(ID)" ]; then \
-		echo "❌ ID manquant. Exemple : make docker-delete ID=3"; \
+		echo "ID manquant. Exemple : make docker-delete ID=3"; \
 		exit 1; \
 	fi
 	$(DOCKER_COMPOSE) run --rm task-manager delete "$(ID)"

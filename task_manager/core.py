@@ -10,8 +10,13 @@ def load_tasks():
     tasks_file = get_tasks_file()
     if not os.path.exists(tasks_file):
         return []
-    with open(tasks_file, "r", encoding="utf-8") as f:
-        return json.load(f)
+
+    try:
+        with open(tasks_file, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, OSError):
+        logger.warning("Unable to read tasks file, returning empty list")
+        return []
 
 
 def save_tasks(tasks):
@@ -22,8 +27,9 @@ def save_tasks(tasks):
 
 def add_task(description, priority):
     tasks = load_tasks()
+    next_id = max((task.get("id", 0) for task in tasks), default=0) + 1
     task = {
-        "id": len(tasks) + 1,
+        "id": next_id,
         "description": description,
         "priority": priority
     }

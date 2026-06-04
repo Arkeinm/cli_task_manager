@@ -27,6 +27,17 @@ class TestTaskManager(unittest.TestCase):
         tasks = load_tasks()
         self.assertEqual(len(tasks), 0)
 
+    def test_delete_missing_task_raises(self):
+        with self.assertRaises(ValueError):
+            delete_task(999)
+
+    def test_id_increments_after_delete(self):
+        first_task = add_task("First task", "medium")
+        second_task = add_task("Second task", "medium")
+        delete_task(first_task["id"])
+        third_task = add_task("Third task", "medium")
+        self.assertEqual(third_task["id"], second_task["id"] + 1)
+
 
 if __name__ == "__main__":
     unittest.main()
